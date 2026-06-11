@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waffles Versus Pancakes</title>
+    <link rel="icon" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sakura.css/css/sakura.css" type="text/css">
+    <style>
+        button {
+            height:10em;
+        }
+        button img {
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- For people who are going to bot my page: -->
+    <!-- Sure, bot my page, I don't care. -->
+    <h1>Waffles Versus Pancakes:</h1>
+    <h2>The Ultimate Showdown</h2>
+    <hr>
+    <h2>Click to add to scores</h2>
+    <button class="add_waffle">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Pietro_De_Grandi_2017-01-28_%28Unsplash%29.jpg"
+            alt="Add to waffle score">
+    </button>
+    <button class="add_pancake">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Slicing_Pancakes_with_Fork_374819.jpg"
+            alt="Add to pancake score">
+    </button>
+    <hr>
+    <h2>Scores:</h2>
+    Pancakes: <data class="pancake_count">Loading...</data><br>
+    Waffles: <data class="waffle_count">Loading...</data>
+    <script src="https://code.jquery.com/jquery-4.0.0.slim.min.js"
+        integrity="sha256-8DGpv13HIm+5iDNWw1XqxgFB4mj+yOKFNb+tHBZOowc=" crossorigin="anonymous">
+        </script>
+    <script>
+        $(".add_pancake").click(function () {
+            fetch("/add_pancake")
+        })
+        $(".add_waffle").click(function () {
+            fetch("/add_waffle")
+        })
+        function refresh() {
+            fetch('/counts')
+                .then(res => {
+                    if (!res.ok) throw new Error('Error fetching counts');
+                    return res.json();
+                })
+                .then(json => {
+                    $(".pancake_count").text(json.pancakes)
+                    $(".waffle_count").text(json.waffles)
+                })
+                .catch(err => {
+                    console.error('refreshCounts error', err);
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            refresh();
+            setInterval(refresh, 100);
+        })
+    </script>
+</body>
+
+</html>
